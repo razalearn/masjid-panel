@@ -1125,7 +1125,7 @@ function showOffline(retry) {
   const box = $('#login');
   box.hidden = false;
   box.innerHTML = '';
-  box.append(h('div', { class: 'logo' }, 'مسجد'), h('h1', {}, t('aOfflineTitle')), h('p', {}, t('aOfflineH')),
+  box.append(h('div', { class: 'logo' }, 'مسجد'), h('h1', {}, t('aOfflineTitle')), h('p', {}, t(window.MOS_RELAY ? 'aOfflineRelayH' : 'aOfflineH')),
     h('button', { class: 'btn primary block', type: 'button', onclick: () => { buzz(); retry(); } }, t('aRetry')));
   clearTimeout(retryT);
   retryT = setTimeout(retry, 6000);
